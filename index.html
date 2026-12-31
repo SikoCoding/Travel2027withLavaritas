@@ -11,7 +11,7 @@
     :root {
       --bg-start: #FFFBF8;
       --bg-end: #FFF0F5;
-      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-bg: rgba(255, 255, 255, 0.95);
       --text-main: #4A3F4B;
       --text-muted: #847286;
       --text-light: #B6A4B8;
@@ -67,7 +67,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.36s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .view.hidden {
@@ -81,7 +81,7 @@
     }
 
     .view.fade-in {
-      animation: viewEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: viewEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes viewEnter {
@@ -101,7 +101,7 @@
       width: 100%;
       background: var(--card-bg);
       border-radius: 32px;
-      padding: 32px 24px 28px;
+      padding: 30px 22px 26px;
       box-shadow:
         0 20px 50px rgba(155, 110, 120, 0.12),
         0 2px 10px rgba(155, 110, 120, 0.05);
@@ -122,7 +122,6 @@
       padding: 30px 26px 28px;
     }
 
-    /* จุดบอกความคืบหน้า (Progress Dots) */
     .story-dots {
       display: flex;
       align-items: center;
@@ -151,7 +150,6 @@
       background: #F6BCC6;
     }
 
-    /* พื้นที่สไลด์เนื้อหา */
     .story-stage {
       width: 100%;
       flex: 1;
@@ -165,13 +163,13 @@
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       width: 100%;
     }
 
     .story-slide.active {
       display: flex;
-      animation: slideFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: slideFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes slideFadeIn {
@@ -230,7 +228,7 @@
     }
 
     .story-title {
-      font-size: clamp(1.38rem, 4.8vw, 1.7rem);
+      font-size: clamp(1.32rem, 4.6vw, 1.66rem);
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.5;
@@ -238,16 +236,14 @@
     }
 
     .story-text {
-      font-size: 1rem;
+      font-size: 0.99rem;
       font-weight: 400;
       color: var(--text-muted);
-      line-height: 1.8;
-      max-width: 340px;
-      word-break: keep-all;
+      line-height: 1.82;
+      max-width: 344px;
       overflow-wrap: break-word;
     }
 
-    /* ปุ่มควบคุม Intro Story */
     .story-nav {
       display: flex;
       align-items: center;
@@ -257,10 +253,10 @@
     }
 
     .story-nav-btn {
-      padding: 13px 22px;
+      padding: 13px 20px;
       border-radius: 999px;
       font-family: var(--font-thai);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 600;
       line-height: 1.4;
       cursor: pointer;
@@ -288,7 +284,7 @@
 
     .story-btn-next {
       flex: 1;
-      max-width: 190px;
+      max-width: 196px;
       border: none;
       background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
       color: #FFFFFF;
@@ -297,8 +293,8 @@
 
     .story-btn-next.full-cta {
       max-width: 100%;
-      padding: 15px 24px;
-      font-size: 1.04rem;
+      padding: 14px 22px;
+      font-size: 1.02rem;
     }
 
     .story-btn-next:hover {
@@ -312,17 +308,16 @@
     }
 
     /* =========================================================
-       4. หน้าจอที่ 2: Travel Wheel View (วงล้อสุ่มทริป)
+       4. หน้าจอที่ 2: Travel Wheel View (วงล้อสุ่มทริป 3 รอบ)
     ========================================================== */
     .wheel-card {
-      gap: 20px;
+      gap: 16px;
     }
 
-    /* ปุ่มเปิด/ปิดเสียงมุมขวาบน */
     .mute-btn {
       position: absolute;
-      top: 18px;
-      right: 18px;
+      top: 16px;
+      right: 16px;
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -338,46 +333,39 @@
       line-height: 1;
     }
 
-    .mute-btn:hover {
-      background: #FFF2F4;
-    }
-
-    .mute-btn:active {
-      transform: scale(0.92);
-    }
+    .mute-btn:hover { background: #FFF2F4; }
+    .mute-btn:active { transform: scale(0.92); }
 
     .header {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 0 24px;
+      gap: 5px;
+      padding: 0 26px;
     }
 
     .special-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 15px;
+      padding: 4px 14px;
       border-radius: 999px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: #D15B6B;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 0.01em;
-      margin-bottom: 2px;
     }
 
     .title {
-      font-size: clamp(1.42rem, 5vw, 1.82rem);
+      font-size: clamp(1.38rem, 4.8vw, 1.76rem);
       font-weight: 700;
       color: var(--text-main);
-      line-height: 1.5;
+      line-height: 1.48;
       letter-spacing: -0.01em;
     }
 
-    /* ทริกเกอร์โหมดลับ (ไม่มีเคอร์เซอร์หรือเส้นขอบให้รู้ว่าเป็นปุ่ม) */
     .secret-trigger {
       display: inline-block;
       user-select: none;
@@ -386,17 +374,32 @@
       cursor: default;
     }
 
-    .subtitle {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      line-height: 1.55;
+    /* ตัวบอกรอบปัจจุบัน (Round Indicator) */
+    .round-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #FAF3F5;
+      border: 1px solid #F1DCE1;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .round-indicator.done {
+      background: #E9F9F0;
+      border-color: #C7EED8;
+      color: #2D7A53;
     }
 
     /* พื้นที่วงล้อ SVG */
     .wheel-stage {
       position: relative;
       width: 100%;
-      max-width: 336px;
+      max-width: 324px;
       aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
@@ -448,15 +451,14 @@
       will-change: transform;
     }
 
-    /* ปุ่มตรงกลางวงล้อ */
     .wheel-hub {
       position: absolute;
       top: calc(50% + 4px);
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 5;
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: #FFFFFF;
       border: 4px solid #FFE4E8;
@@ -465,7 +467,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--accent-end);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
       -webkit-tap-highlight-color: transparent;
@@ -480,21 +482,73 @@
       transform: translate(-50%, -50%) scale(0.95);
     }
 
-    .wheel-hub:disabled {
-      cursor: default;
+    .wheel-hub:disabled { cursor: default; }
+
+    /* แถวช่องเก็บประเทศที่หมุนได้ 3 รอบ (Picked Slots) */
+    .picked-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .picked-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 58px;
+      padding: 6px 6px;
+      border-radius: 16px;
+      border: 1.5px dashed #E5D4D8;
+      background: #FCF9FA;
+      color: var(--text-light);
+      font-size: 0.78rem;
+      transition: all 0.25s ease;
+    }
+
+    .picked-slot.filled {
+      border-style: solid;
+      border-color: rgba(74, 63, 75, 0.08);
+      color: var(--text-main);
+      box-shadow: 0 4px 10px rgba(155, 110, 120, 0.08);
+      animation: slotPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slotPop {
+      0% { transform: scale(0.86); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .slot-num {
+      font-size: 0.68rem;
+      font-weight: 600;
+      opacity: 0.72;
+      line-height: 1.2;
+    }
+
+    .slot-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     /* ปุ่มหมุนหลัก */
     .spin-btn {
       width: 100%;
-      max-width: 260px;
-      padding: 15px 28px;
+      max-width: 280px;
+      padding: 15px 24px;
       border: none;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
       color: #FFFFFF;
       font-family: var(--font-thai);
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 600;
       line-height: 1.4;
       letter-spacing: 0.01em;
@@ -519,29 +573,36 @@
       transform: none;
     }
 
-    /* ปุ่มกลับไปอ่านข้อความอีกครั้ง */
-    .replay-btn {
-      margin-top: -6px;
+    /* ปุ่มลิงก์เล็กๆ ด้านล่างวงล้อ */
+    .wheel-sub-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: -4px;
+    }
+
+    .sub-link-btn {
       background: none;
       border: none;
       font-family: var(--font-thai);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 500;
       color: var(--text-muted);
       cursor: pointer;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       transition: color 0.15s ease, background 0.15s ease;
     }
 
-    .replay-btn:hover {
+    .sub-link-btn:hover {
       color: #C95365;
       background: #FFF3F6;
     }
 
-    /* หัวใจจางๆ ด้านล่างสุด (ทริกเกอร์โหมดลับ) */
     .footer-heart {
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 0.92rem;
       color: rgba(140, 122, 134, 0.24);
       line-height: 1;
@@ -576,7 +637,7 @@
       padding: 20px;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.28s ease, visibility 0.28s ease;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
     }
 
     .modal-overlay.open {
@@ -588,7 +649,7 @@
       width: 100%;
       max-width: 400px;
       transform: translateY(14px) scale(0.95);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .modal-overlay.open .modal-dialog {
@@ -606,23 +667,31 @@
     }
 
     .ticket-header {
-      padding: 18px 22px;
+      padding: 16px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: var(--text-main);
       background: #FFD6E0;
     }
 
+    .ticket-round-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 0.74rem;
+      letter-spacing: 0.02em;
+    }
+
     .ticket-body {
-      padding: 24px 24px 18px;
+      padding: 22px 24px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-align: center;
     }
 
@@ -635,7 +704,7 @@
     }
 
     .airport-code {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--text-main);
       letter-spacing: 0.04em;
@@ -660,7 +729,7 @@
     }
 
     .ticket-dest {
-      font-size: 1.72rem;
+      font-size: 1.7rem;
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.4;
@@ -668,12 +737,12 @@
     }
 
     .ticket-dest-en {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-top: -8px;
+      margin-top: -6px;
     }
 
     .ticket-divider {
@@ -706,16 +775,16 @@
     }
 
     .ticket-footer {
-      padding: 16px 24px 24px;
+      padding: 14px 24px 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .ticket-details {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px 16px;
+      gap: 10px 16px;
       text-align: left;
     }
 
@@ -725,19 +794,17 @@
       gap: 2px;
     }
 
-    .detail-item:nth-child(even) {
-      text-align: right;
-    }
+    .detail-item:nth-child(even) { text-align: right; }
 
     .detail-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 500;
       color: var(--text-muted);
       letter-spacing: 0.03em;
     }
 
     .detail-value {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-main);
       line-height: 1.45;
@@ -748,8 +815,8 @@
       background: #FFF6F7;
       border: 1px solid #FDE2E6;
       border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 0.92rem;
+      padding: 13px 16px;
+      font-size: 0.9rem;
       color: var(--text-main);
       line-height: 1.65;
       text-align: center;
@@ -765,7 +832,7 @@
     .btn-primary,
     .btn-secondary {
       flex: 1;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-radius: 999px;
       font-family: var(--font-thai);
       font-size: 0.92rem;
@@ -799,7 +866,133 @@
     .btn-secondary:active { transform: scale(0.97); }
 
     /* =========================================================
-       8. Modal ตั้งค่าลับ (Secret Mode)
+       8. Modal สรุปผลทั้ง 3 รอบ (Final Summary Modal)
+    ========================================================== */
+    .summary-card {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 26px 22px 22px;
+      box-shadow: 0 24px 60px rgba(58, 42, 46, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    .summary-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .summary-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: -10px;
+    }
+
+    .summary-section {
+      width: 100%;
+      text-align: left;
+    }
+
+    .summary-list-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .summary-picked-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-picked-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: #FFF6F7;
+      border: 1px solid rgba(74, 63, 75, 0.06);
+    }
+
+    .summary-rank {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .summary-dest-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .summary-dest-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .summary-dest-en {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .summary-code {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      opacity: 0.78;
+      letter-spacing: 0.04em;
+    }
+
+    .summary-remaining-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .remaining-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #F6F2F4;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       9. Modal ตั้งค่าลับ (Secret Mode)
     ========================================================== */
     .secret-dialog {
       max-width: 440px;
@@ -811,7 +1004,7 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       text-align: left;
     }
 
@@ -881,7 +1074,7 @@
     .slider-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       background: #FAF7F7;
       padding: 14px;
       border-radius: 16px;
@@ -942,9 +1135,9 @@
     .form-grid {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       border-top: 1px solid var(--border-soft);
-      padding-top: 16px;
+      padding-top: 14px;
     }
 
     .form-field label {
@@ -978,7 +1171,7 @@
 
     .form-field textarea {
       resize: vertical;
-      min-height: 68px;
+      min-height: 64px;
     }
 
     .secret-actions {
@@ -994,7 +1187,7 @@
       background: #FFF7F8;
       color: #C94A5A;
       font-family: var(--font-thai);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.15s ease;
@@ -1008,21 +1201,20 @@
       cursor: not-allowed;
     }
 
-    /* ปรับสำหรับหน้าจอมือถือขนาดเล็ก */
     @media (max-width: 400px) {
       .app-card {
-        padding: 26px 18px 24px;
+        padding: 24px 16px 22px;
         border-radius: 26px;
       }
 
       .story-card {
         min-height: 410px;
-        padding: 26px 20px 24px;
+        padding: 24px 18px 22px;
       }
 
       .wheel-hub {
-        width: 50px;
-        height: 50px;
+        width: 48px;
+        height: 48px;
         font-size: 1rem;
       }
 
@@ -1045,17 +1237,15 @@
     ========================================================== -->
     <section id="introView" class="view fade-in" aria-label="ข้อความความทรงจำปี 2026">
       <div class="app-card story-card">
-        <!-- จุดบอกความคืบหน้า -->
         <div id="storyDots" class="story-dots" role="tablist" aria-label="ลำดับหน้าข้อความ"></div>
 
-        <!-- เนื้อหาแต่ละการ์ด -->
         <div class="story-stage">
           <!-- Card 1 -->
           <article class="story-slide active" data-step="0">
             <div class="story-icon-circle">💌</div>
-            <h1 class="story-title">ถึง หมูอ้วง 🤍</h1>
+            <h1 class="story-title">เซอร์ไพรส์พิเศษสำหรับ หมูอ้วง 🤍</h1>
             <p class="story-text">
-              สวัสดีส่งท้ายปี 2026 นะค้าบ ก่อนจะไปลุ้นว่าทริปหน้าเราจะไปไหนกัน... มาแวะเปิดดูความทรงจำดีๆ ของปีนี้กันแป๊บนึงนะ
+              สวัสดีส่งท้ายปี 2026 นะค้าบ ก่อนจะไปลุ้นว่าทริปปี 2027 เราจะไปไหนกัน... มาแวะเปิดดูความทรงจำดีๆ ของปีนี้กันแป๊บนึงนะ
             </p>
           </article>
 
@@ -1074,18 +1264,14 @@
             <div class="story-icon-circle sky">🗼</div>
             <span class="memory-badge sky">กรกฎาคม 2026</span>
             <h2 class="story-title">โตเกียว (Tokyo)</h2>
-            <p class="story-text">
-              เดือนกรกฎา...เป็นเดือนเกิดของหมูอ้วง ทริปที่พิเศษมาก ที่เราทั้งคู่สู้ชีวิต แม้ว่าจะต้องหลับหน้าล็อบบี้ก็ตาม มีความสุขที่สุดเยย
-            </p>
+            <p class="story-text">เดือนกรกฎา...เป็นเดือนเกิดของหมูอ้วง ทริปที่พิเศษมาก ที่เราทั้งคู่สู้ชีวิต แม้ว่าจะต้องหลับหน้าล็อบบี้ก็ตาม มีความสุขที่สุดเยย</p>
           </article>
 
           <!-- Card 4 -->
           <article class="story-slide" data-step="3">
             <div class="story-icon-circle lavender">✨</div>
             <h2 class="story-title">ขอบคุณสำหรับปี 2026</h2>
-            <p class="story-text">
-              ไม่ว่าจะไปกี่ประเทศ หรือที่ไหนบนโลก แค่มีหมูอ้วงไปด้วย ทริปนั้นก็เป็นที่ที่ดีที่สุดสำหรับพี่เสมอนะ
-            </p>
+            <p class="story-text">ไม่ว่าจะไปกี่ประเทศ หรือที่ไหนบนโลก แค่มีหมูอ้วงไปด้วย ทริปนั้นก็เป็นที่ที่ดีที่สุดสำหรับพี่เสมอนะ</p>
           </article>
 
           <!-- Card 5 -->
@@ -1093,12 +1279,11 @@
             <div class="story-icon-circle mint">✈️</div>
             <h2 class="story-title">พร้อมหรือยังสำหรับปี 2027?</h2>
             <p class="story-text">
-              มาลองหมุนวงล้อดูกันเถอะว่า... ทริปถัดไปของเราสองคนจะเป็นที่ไหนดี!
+              มาหมุนวงล้อลุ้นกัน 3 รอบเลย! ได้ที่ไหนเราจะคัดออกทีละอัน มาดูกันว่าทริปถัดไปของเราสองคนจะเป็นที่ไหนดีนะ
             </p>
           </article>
         </div>
 
-        <!-- ปุ่มย้อนกลับ / ถัดไป -->
         <div class="story-nav">
           <button id="storyBackBtn" class="story-nav-btn story-btn-back" type="button" disabled>
             ← ย้อนกลับ
@@ -1111,52 +1296,55 @@
     </section>
 
     <!-- =========================================================
-         VIEW 2: Travel Wheel View (วงล้อสุ่มสถานที่ท่องเที่ยว)
+         VIEW 2: Travel Wheel View (วงล้อสุ่มทริป 3 รอบ)
     ========================================================== -->
     <section id="wheelView" class="view hidden" aria-label="วงล้อสุ่มสถานที่ท่องเที่ยว">
       <main class="app-card wheel-card">
-        <!-- ปุ่มเปิด/ปิดเสียง -->
         <button id="muteBtn" class="mute-btn" type="button" aria-label="เปิดหรือปิดเสียง" title="เปิด/ปิดเสียง">
           🔊
         </button>
 
-        <!-- หัวเรื่อง -->
         <header class="header">
-          <div class="special-badge">เซอร์ไพรส์พิเศษสำหรับ หมูอ้วง 🤍</div>
+          <div id="specialBadge" class="special-badge">เซอร์ไพรส์พิเศษสำหรับ หมูอ้วง 🤍</div>
           <h1 class="title">
             ทริปหน้าไปไหนดีน้า? <span id="secretPlane" class="secret-trigger">✈️</span>
           </h1>
-          <p class="subtitle">กดปุ่มด้านล่างแล้วลุ้นไปด้วยกันเลย</p>
+          <div id="roundIndicator" class="round-indicator">รอบที่ 1 / 3</div>
         </header>
 
         <!-- พื้นที่วงล้อ SVG -->
         <div class="wheel-stage">
-          <!-- เข็มชี้ด้านบน (12 นาฬิกา) -->
           <svg class="wheel-pointer" id="wheelPointer" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M18 40L3.5 11.5C1.8 8.2 4.2 4.2 7.9 4.2H28.1C31.8 4.2 34.2 8.2 32.5 11.5L18 40Z" fill="#F67280" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
             <circle cx="18" cy="12" r="3.2" fill="#FFFFFF" />
           </svg>
 
-          <!-- ตัววงล้อ SVG -->
           <div class="wheel-rim-shadow">
             <svg id="wheelSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="วงล้อสุ่มสถานที่ท่องเที่ยว"></svg>
           </div>
 
-          <!-- ปุ่มตรงกลางวงล้อ -->
           <button id="hubBtn" class="wheel-hub" type="button" aria-label="หมุนวงล้อ">
             ♥
           </button>
         </div>
+
+        <!-- ช่องแสดง 3 ประเทศที่หมุนได้ -->
+        <div id="pickedSlots" class="picked-slots" aria-label="ประเทศที่หมุนได้แล้ว"></div>
 
         <!-- ปุ่มหมุนหลัก -->
         <button id="spinBtn" class="spin-btn" type="button">
           หมุนเลย! ✨
         </button>
 
-        <!-- ปุ่มกลับไปอ่านข้อความอีกครั้ง -->
-        <button id="replayStoryBtn" class="replay-btn" type="button">
-          📖 อ่านข้อความอีกครั้ง
-        </button>
+        <!-- ปุ่มย่อยด้านล่างวงล้อ -->
+        <div class="wheel-sub-actions">
+          <button id="replayStoryBtn" class="sub-link-btn" type="button">
+            📖 อ่านข้อความอีกครั้ง
+          </button>
+          <button id="subResetBtn" class="sub-link-btn" type="button">
+            🔄 รีเซ็ตวงล้อ
+          </button>
+        </div>
       </main>
 
       <!-- หัวใจจางๆ ด้านล่างสุด (ทริกเกอร์โหมดลับ) -->
@@ -1172,7 +1360,7 @@
       <div class="ticket">
         <div id="ticketHeader" class="ticket-header">
           <span>BOARDING PASS</span>
-          <span id="ticketHeaderCode">NRT</span>
+          <span id="ticketRoundBadge" class="ticket-round-pill">รอบที่ 1 / 3</span>
         </div>
 
         <div class="ticket-body">
@@ -1214,8 +1402,7 @@
           </div>
 
           <div class="ticket-actions">
-            <button id="spinAgainBtn" class="btn-primary" type="button">หมุนใหม่อีกครั้ง</button>
-            <button id="closeResultBtn" class="btn-secondary" type="button">ปิดหน้าต่าง</button>
+            <button id="ticketActionBtn" class="btn-primary" type="button">เอาอันนี้ออก &amp; หมุนรอบถัดไป</button>
           </div>
         </div>
       </div>
@@ -1223,7 +1410,39 @@
   </div>
 
   <!-- =========================================================
-       MODAL 2: ตั้งค่าลับ (Secret Mode)
+       MODAL 2: สรุปผลทั้ง 3 รอบ (Final Summary Modal)
+  ========================================================== -->
+  <div id="summaryModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+    <div class="modal-dialog">
+      <div class="summary-card">
+        <div class="special-badge" id="summaryPassengerBadge">สำหรับ หมูอ้วง 🤍</div>
+        <h2 id="summaryTitle" class="summary-title">สรุปผลทั้ง 3 รอบ ✨</h2>
+        <p class="summary-sub">มาดูกันเลยว่ามีที่ไหนบ้าง!</p>
+
+        <div class="summary-section">
+          <span class="summary-list-label">3 ประเทศที่หมุนได้</span>
+          <div id="summaryPickedList" class="summary-picked-list"></div>
+        </div>
+
+        <div class="summary-section">
+          <span class="summary-list-label">เหลือบนวงล้อ</span>
+          <div id="summaryRemainingList" class="summary-remaining-box"></div>
+        </div>
+
+        <div id="summaryMessage" class="ticket-message" style="width: 100%;">
+          เย้! ทริปหน้าเตรียมแพ็คกระเป๋าไปเที่ยวด้วยกันนะหมูอ้วง 🤍
+        </div>
+
+        <div class="summary-actions">
+          <button id="closeSummaryBtn" class="btn-secondary" type="button">ปิด</button>
+          <button id="summaryResetBtn" class="btn-primary" type="button">🔄 รีเซ็ตเล่นใหม่</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: ตั้งค่าลับ (Secret Mode)
   ========================================================== -->
   <div id="secretModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
     <div class="modal-dialog secret-dialog">
@@ -1232,25 +1451,22 @@
         <button id="closeSecretX" class="secret-close-x" type="button" aria-label="ปิด">✕</button>
       </div>
 
-      <!-- ปุ่มสูตรลัด -->
       <div>
         <span class="section-label">สูตรลัด</span>
         <div class="preset-grid">
-          <button type="button" class="preset-btn" data-preset="lessKorea">สุ่มเท่ากัน (เกาหลี 5%)</button>
-          <button type="button" class="preset-btn" data-preset="focus">เน้นปักกิ่ง/ฮอกไกโด (40/40/10/10/0)</button>
-          <button type="button" class="preset-btn" data-preset="lock2">ล็อกปักกิ่ง/ฮอกไกโด 50/50</button>
-          <button type="button" class="preset-btn" data-preset="equal">สุ่มเท่ากันหมด 20%</button>
+          <button type="button" class="preset-btn" data-preset="lessKorea">4 ที่เท่ากัน / เกาหลี 5%</button>
+          <button type="button" class="preset-btn" data-preset="focus">เน้นปักกิ่ง &amp; ฮอกไกโด</button>
+          <button type="button" class="preset-btn" data-preset="lock2">ล็อก 2 ที่ (ปักกิ่ง/ฮอกไกโด 50/50)</button>
+          <button type="button" class="preset-btn" data-preset="equal">สุ่มเท่ากันหมด (20%)</button>
         </div>
       </div>
 
-      <!-- แถบปรับโอกาสออก -->
       <div>
         <span class="section-label">ปรับน้ำหนักโอกาสออก (0–100)</span>
         <div id="sliderList" class="slider-list"></div>
         <div id="weightError" class="error-note">กรุณาตั้งค่าอย่างน้อย 1 ประเทศให้มากกว่า 0 ครับ</div>
       </div>
 
-      <!-- ข้อความบนตั๋ว -->
       <div class="form-grid">
         <div class="form-field">
           <label for="inputPassenger">ชื่อผู้โดยสาร</label>
@@ -1292,7 +1508,6 @@
       let currentStoryIndex = 0;
       const totalStories = storySlides.length;
 
-      // สร้างจุด Progress Dots
       function buildStoryDots() {
         storyDotsContainer.innerHTML = '';
         for (let i = 0; i < totalStories; i++) {
@@ -1319,7 +1534,7 @@
         storyBackBtn.disabled = currentStoryIndex === 0;
 
         if (currentStoryIndex === totalStories - 1) {
-          storyNextBtn.textContent = 'ไปหมุนวงล้อกันเลย! 🎡';
+          storyNextBtn.textContent = 'ไปหมุนวงล้อกันเลย!';
           storyNextBtn.classList.add('full-cta');
         } else {
           storyNextBtn.textContent = 'ถัดไป →';
@@ -1341,13 +1556,11 @@
           fromEl.classList.remove('fade-out');
           toEl.classList.remove('hidden');
           toEl.classList.add('fade-in');
-        }, 320);
+        }, 300);
       }
 
       storyBackBtn.addEventListener('click', () => {
-        if (currentStoryIndex > 0) {
-          goToStory(currentStoryIndex - 1);
-        }
+        if (currentStoryIndex > 0) goToStory(currentStoryIndex - 1);
       });
 
       storyNextBtn.addEventListener('click', () => {
@@ -1370,26 +1583,24 @@
       updateStoryUI();
 
       /* =======================================================
-         2. ข้อมูลจุดหมายปลายทาง (5 ช่อง ช่องละ 72 องศา)
+         2. ข้อมูลจุดหมายปลายทาง & ค่าเริ่มต้น
       ======================================================== */
       const DESTINATIONS = [
-        { name: 'โตเกียว', en: 'TOKYO', code: 'NRT', emoji: '🗼', color: '#FFD6E0' },
-        { name: 'ฮอกไกโด', en: 'HOKKAIDO', code: 'CTS', emoji: '❄️', color: '#D6EEFF' },
-        { name: 'ปักกิ่ง', en: 'BEIJING', code: 'PEK', emoji: '🏮', color: '#FFE5CC' },
-        { name: 'เกาหลี', en: 'KOREA', code: 'ICN', emoji: '🌸', color: '#E8D6FF' },
-        { name: 'ไต้หวัน', en: 'TAIWAN', code: 'TPE', emoji: '🧋', color: '#D6F5E3' }
+        { id: 0, name: 'โตเกียว', en: 'TOKYO', code: 'NRT', emoji: '🗼', color: '#FFD6E0' },
+        { id: 1, name: 'ฮอกไกโด', en: 'HOKKAIDO', code: 'CTS', emoji: '❄️', color: '#D6EEFF' },
+        { id: 2, name: 'ปักกิ่ง', en: 'BEIJING', code: 'PEK', emoji: '🏮', color: '#FFE5CC' },
+        { id: 3, name: 'เกาหลี', en: 'KOREA', code: 'ICN', emoji: '🌸', color: '#E8D6FF' },
+        { id: 4, name: 'ไต้หวัน', en: 'TAIWAN', code: 'TPE', emoji: '🧋', color: '#D6F5E3' }
       ];
 
-      const SLICE_COUNT = DESTINATIONS.length;
-      const SLICE_DEG = 360 / SLICE_COUNT; // 72 องศา
-      const STORAGE_KEY = 'surprise_wheel_v2027_moouang_v2';
+      const MAX_ROUNDS = 3;
+      const STORAGE_KEY = 'surprise_wheel_v2027_moouang_v3';
 
-      // สูตรลัดค่าน้ำหนัก [โตเกียว, ฮอกไกโด, ปักกิ่ง, เกาหลี, ไต้หวัน]
       const PRESETS = {
-        lessKorea: [19, 19, 19, 4, 19], // รวม 80 -> 4 ที่ 23.75% เท่ากัน, เกาหลี 5.00%
-        focus: [10, 40, 40, 0, 10],     // เน้นปักกิ่ง & ฮอกไกโด (40/40)
-        lock2: [0, 50, 50, 0, 0],       // ล็อกปักกิ่ง / ฮอกไกโด (50/50)
-        equal: [20, 20, 20, 20, 20]     // สุ่มเท่ากันหมด (20%)
+        lessKorea: [19, 19, 19, 4, 19],
+        focus: [10, 40, 40, 0, 10],
+        lock2: [0, 50, 50, 0, 0],
+        equal: [20, 20, 20, 20, 20]
       };
 
       const DEFAULT_SETTINGS = {
@@ -1399,9 +1610,6 @@
         message: 'เย้! ทริปหน้าเตรียมแพ็คกระเป๋าไปเที่ยวด้วยกันนะหมูอ้วง 🤍'
       };
 
-      /* =======================================================
-         3. การโหลดและบันทึกการตั้งค่า (localStorage)
-      ======================================================== */
       function loadSettings() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1409,7 +1617,7 @@
           const parsed = JSON.parse(raw);
           const validWeights =
             Array.isArray(parsed.weights) &&
-            parsed.weights.length === SLICE_COUNT &&
+            parsed.weights.length === DESTINATIONS.length &&
             parsed.weights.every((w) => typeof w === 'number' && w >= 0) &&
             parsed.weights.reduce((a, b) => a + b, 0) > 0;
 
@@ -1427,24 +1635,31 @@
       function saveSettings() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-        } catch (err) {
-          // ข้ามหากเบราว์เซอร์ปิดการเข้าถึง localStorage
-        }
+        } catch (err) {}
       }
 
+      /* =======================================================
+         3. สถานะของเกม (Game State - 3 รอบคัดออก)
+      ======================================================== */
       const settings = loadSettings();
       let draftWeights = [...settings.weights];
-      let currentRotation = 0; // มุมสะสม (องศา) ตามเข็มนาฬิกา
+      let remainingIds = DESTINATIONS.map((d) => d.id);
+      let pickedIds = [];
+      let pendingWinnerId = null;
       let isSpinning = false;
       let isMuted = false;
 
       /* =======================================================
-         4. อ้างอิง DOM Elements ของวงล้อและ Modal
+         4. อ้างอิง DOM Elements
       ======================================================== */
       const wheelSvg = document.getElementById('wheelSvg');
       const wheelPointer = document.getElementById('wheelPointer');
+      const specialBadge = document.getElementById('specialBadge');
+      const roundIndicator = document.getElementById('roundIndicator');
+      const pickedSlotsEl = document.getElementById('pickedSlots');
       const spinBtn = document.getElementById('spinBtn');
       const hubBtn = document.getElementById('hubBtn');
+      const subResetBtn = document.getElementById('subResetBtn');
       const muteBtn = document.getElementById('muteBtn');
       const secretPlane = document.getElementById('secretPlane');
       const secretHeart = document.getElementById('secretHeart');
@@ -1452,15 +1667,23 @@
       // Modal ผลลัพธ์
       const resultModal = document.getElementById('resultModal');
       const ticketHeader = document.getElementById('ticketHeader');
-      const ticketHeaderCode = document.getElementById('ticketHeaderCode');
+      const ticketRoundBadge = document.getElementById('ticketRoundBadge');
       const ticketRouteCode = document.getElementById('ticketRouteCode');
       const ticketDest = document.getElementById('ticketDest');
       const ticketDestEn = document.getElementById('ticketDestEn');
       const ticketPassenger = document.getElementById('ticketPassenger');
       const ticketDate = document.getElementById('ticketDate');
       const ticketMessage = document.getElementById('ticketMessage');
-      const spinAgainBtn = document.getElementById('spinAgainBtn');
-      const closeResultBtn = document.getElementById('closeResultBtn');
+      const ticketActionBtn = document.getElementById('ticketActionBtn');
+
+      // Modal สรุปผล 3 รอบ
+      const summaryModal = document.getElementById('summaryModal');
+      const summaryPassengerBadge = document.getElementById('summaryPassengerBadge');
+      const summaryPickedList = document.getElementById('summaryPickedList');
+      const summaryRemainingList = document.getElementById('summaryRemainingList');
+      const summaryMessage = document.getElementById('summaryMessage');
+      const closeSummaryBtn = document.getElementById('closeSummaryBtn');
+      const summaryResetBtn = document.getElementById('summaryResetBtn');
 
       // Modal ตั้งค่าลับ
       const secretModal = document.getElementById('secretModal');
@@ -1476,7 +1699,7 @@
       const presetBtns = document.querySelectorAll('.preset-btn');
 
       /* =======================================================
-         5. สร้างวงล้อ SVG แบบแม่นยำ (5 ช่องเท่ากัน ช่องละ 72°)
+         5. วาดวงล้อ SVG แบบไดนามิก (แบ่งช่องเท่ากันตามจำนวนที่เหลือ)
       ======================================================== */
       function polarToCartesian(cx, cy, r, angleDeg) {
         const rad = (angleDeg * Math.PI) / 180;
@@ -1492,6 +1715,8 @@
         const outerR = 196;
         const sliceR = 184;
         const svgNS = 'http://www.w3.org/2000/svg';
+        const count = remainingIds.length;
+        const sliceDeg = 360 / count;
 
         wheelSvg.innerHTML = '';
 
@@ -1503,60 +1728,85 @@
         outerCircle.setAttribute('fill', '#FFFFFF');
         wheelSvg.appendChild(outerCircle);
 
-        // วาดแต่ละช่อง
-        DESTINATIONS.forEach((dest, i) => {
-          const startDeg = i * SLICE_DEG - 90;
-          const endDeg = (i + 1) * SLICE_DEG - 90;
-          const startPt = polarToCartesian(cx, cy, sliceR, startDeg);
-          const endPt = polarToCartesian(cx, cy, sliceR, endDeg);
+        remainingIds.forEach((destId, i) => {
+          const dest = DESTINATIONS[destId];
+          const startDeg = i * sliceDeg - 90;
+          const endDeg = (i + 1) * sliceDeg - 90;
 
-          const pathData = [
-            `M ${cx} ${cy}`,
-            `L ${startPt.x.toFixed(2)} ${startPt.y.toFixed(2)}`,
-            `A ${sliceR} ${sliceR} 0 0 1 ${endPt.x.toFixed(2)} ${endPt.y.toFixed(2)}`,
-            'Z'
-          ].join(' ');
+          if (count === 1) {
+            const fullCircle = document.createElementNS(svgNS, 'circle');
+            fullCircle.setAttribute('cx', cx);
+            fullCircle.setAttribute('cy', cy);
+            fullCircle.setAttribute('r', sliceR);
+            fullCircle.setAttribute('fill', dest.color);
+            wheelSvg.appendChild(fullCircle);
+          } else {
+            const startPt = polarToCartesian(cx, cy, sliceR, startDeg);
+            const endPt = polarToCartesian(cx, cy, sliceR, endDeg);
+            const largeArcFlag = sliceDeg > 180 ? 1 : 0;
 
-          const path = document.createElementNS(svgNS, 'path');
-          path.setAttribute('d', pathData);
-          path.setAttribute('fill', dest.color);
-          path.setAttribute('stroke', '#FFFFFF');
-          path.setAttribute('stroke-width', '3.5');
-          path.setAttribute('stroke-linejoin', 'round');
-          wheelSvg.appendChild(path);
+            const pathData = [
+              `M ${cx} ${cy}`,
+              `L ${startPt.x.toFixed(2)} ${startPt.y.toFixed(2)}`,
+              `A ${sliceR} ${sliceR} 0 ${largeArcFlag} 1 ${endPt.x.toFixed(2)} ${endPt.y.toFixed(2)}`,
+              'Z'
+            ].join(' ');
 
-          // วางอิโมจิและชื่อประเทศตามแนวกึ่งกลางของช่อง
-          const midDegFromTop = i * SLICE_DEG + SLICE_DEG / 2;
+            const path = document.createElementNS(svgNS, 'path');
+            path.setAttribute('d', pathData);
+            path.setAttribute('fill', dest.color);
+            path.setAttribute('stroke', '#FFFFFF');
+            path.setAttribute('stroke-width', '3.5');
+            path.setAttribute('stroke-linejoin', 'round');
+            wheelSvg.appendChild(path);
+          }
+
+          // จัดวางอิโมจิ, ชื่อภาษาไทย และชื่อภาษาอังกฤษตรงกลางช่อง
+          const midDegFromTop = i * sliceDeg + sliceDeg / 2;
           const labelGroup = document.createElementNS(svgNS, 'g');
           labelGroup.setAttribute('transform', `rotate(${midDegFromTop}, ${cx}, ${cy})`);
 
           const emojiText = document.createElementNS(svgNS, 'text');
           emojiText.setAttribute('x', cx);
-          emojiText.setAttribute('y', cy - 118);
+          emojiText.setAttribute('y', cy - 126);
           emojiText.setAttribute('text-anchor', 'middle');
           emojiText.setAttribute('dominant-baseline', 'central');
-          emojiText.setAttribute('font-size', '30');
+          emojiText.setAttribute('font-size', count <= 3 ? '34' : '29');
           emojiText.textContent = dest.emoji;
           labelGroup.appendChild(emojiText);
 
           const nameText = document.createElementNS(svgNS, 'text');
           nameText.setAttribute('x', cx);
-          nameText.setAttribute('y', cy - 82);
+          nameText.setAttribute('y', cy - 90);
           nameText.setAttribute('text-anchor', 'middle');
           nameText.setAttribute('dominant-baseline', 'central');
           nameText.setAttribute('fill', '#4A3F4B');
           nameText.setAttribute('font-family', "'Hiragino Sans', 'Sukhumvit Set', 'Thonburi', 'Sarabun', 'Kanit', 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif");
-          nameText.setAttribute('font-size', '18.5');
-          nameText.setAttribute('font-weight', '600');
+          nameText.setAttribute('font-size', count <= 3 ? '21' : '18.5');
+          nameText.setAttribute('font-weight', '700');
           nameText.textContent = dest.name;
           labelGroup.appendChild(nameText);
+
+          const enText = document.createElementNS(svgNS, 'text');
+          enText.setAttribute('x', cx);
+          enText.setAttribute('y', cy - 68);
+          enText.setAttribute('text-anchor', 'middle');
+          enText.setAttribute('dominant-baseline', 'central');
+          enText.setAttribute('fill', '#7A687C');
+          enText.setAttribute('font-family', "'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif");
+          enText.setAttribute('font-size', '10.5');
+          enText.setAttribute('font-weight', '600');
+          enText.setAttribute('letter-spacing', '0.08em');
+          enText.textContent = dest.en;
+          labelGroup.appendChild(enText);
 
           wheelSvg.appendChild(labelGroup);
         });
 
-        // จุดตกแต่งเล็กๆ รอบขอบขาว (10 จุด)
-        for (let d = 0; d < 10; d++) {
-          const pt = polarToCartesian(cx, cy, 190, d * 36 - 90);
+        // จุดตกแต่งเล็กๆ รอบขอบขาว
+        const dotCount = Math.max(8, count * 2);
+        for (let d = 0; d < dotCount; d++) {
+          const pt = polarToCartesian(cx, cy, 190, d * (360 / dotCount) - 90);
           const dot = document.createElementNS(svgNS, 'circle');
           dot.setAttribute('cx', pt.x.toFixed(2));
           dot.setAttribute('cy', pt.y.toFixed(2));
@@ -1564,6 +1814,67 @@
           dot.setAttribute('fill', '#F8C6CE');
           wheelSvg.appendChild(dot);
         }
+      }
+
+      /* รีเซ็ตมุมหมุนกลับเป็น 0 โดยไม่มี transition jump */
+      function resetWheelRotationInstant() {
+        wheelSvg.style.transition = 'none';
+        wheelSvg.style.transform = 'rotate(0deg)';
+        void wheelSvg.offsetWidth;
+      }
+
+      /* อัปเดต UI ของรอบ ช่องเก็บผล และปุ่มหมุน */
+      function updateWheelUI() {
+        const isDone = pickedIds.length >= MAX_ROUNDS;
+        specialBadge.textContent = `เซอร์ไพรส์พิเศษสำหรับ ${settings.passenger} 🤍`;
+
+        if (isDone) {
+          roundIndicator.textContent = `ครบทั้ง ${MAX_ROUNDS} รอบแล้ว ✨`;
+          roundIndicator.classList.add('done');
+          spinBtn.textContent = '🔄 รีเซ็ตวงล้อ (เล่นใหม่)';
+          hubBtn.textContent = '↺';
+          hubBtn.setAttribute('aria-label', 'รีเซ็ตวงล้อ');
+        } else {
+          roundIndicator.textContent = `รอบที่ ${pickedIds.length + 1} / ${MAX_ROUNDS}`;
+          roundIndicator.classList.remove('done');
+          spinBtn.textContent = 'หมุนเลย! ✨';
+          hubBtn.textContent = '♥';
+          hubBtn.setAttribute('aria-label', 'หมุนวงล้อ');
+        }
+
+        // สร้างช่องเก็บผลทั้ง 3 รอบ
+        pickedSlotsEl.innerHTML = '';
+        for (let i = 0; i < MAX_ROUNDS; i++) {
+          const slot = document.createElement('div');
+          slot.className = 'picked-slot';
+          if (i < pickedIds.length) {
+            const dest = DESTINATIONS[pickedIds[i]];
+            slot.classList.add('filled');
+            slot.style.background = dest.color;
+            slot.innerHTML = `
+              <span class="slot-num">รอบที่ ${i + 1}</span>
+              <span class="slot-label">${dest.emoji} ${dest.name}</span>
+            `;
+          } else {
+            slot.innerHTML = `
+              <span class="slot-num">รอบที่ ${i + 1}</span>
+              <span class="slot-label">?</span>
+            `;
+          }
+          pickedSlotsEl.appendChild(slot);
+        }
+      }
+
+      function resetGame() {
+        if (isSpinning) return;
+        closeModal(resultModal);
+        closeModal(summaryModal);
+        remainingIds = DESTINATIONS.map((d) => d.id);
+        pickedIds = [];
+        pendingWinnerId = null;
+        resetWheelRotationInstant();
+        buildWheelSVG();
+        updateWheelUI();
       }
 
       /* =======================================================
@@ -1605,7 +1916,7 @@
       function playWinChime() {
         if (isMuted || !audioCtx) return;
         try {
-          const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+          const notes = [523.25, 659.25, 783.99, 1046.5];
           const now = audioCtx.currentTime;
           notes.forEach((freq, idx) => {
             const osc = audioCtx.createOscillator();
@@ -1630,19 +1941,24 @@
       });
 
       /* =======================================================
-         7. ตรรกะการสุ่มตามน้ำหนักและการหมุนวงล้อ
+         7. ตรรกะการสุ่มตามน้ำหนัก (เฉพาะประเทศที่เหลือ) & การหมุน
       ======================================================== */
-      function pickWeightedIndex() {
-        const total = settings.weights.reduce((sum, w) => sum + w, 0);
-        if (total <= 0) return Math.floor(Math.random() * SLICE_COUNT);
+      function pickWeightedRemainingPos() {
+        const weights = remainingIds.map((id) => Math.max(0, settings.weights[id] || 0));
+        const total = weights.reduce((sum, w) => sum + w, 0);
+
+        // หากทุกประเทศที่เหลือมีน้ำหนักเป็น 0 ให้สุ่มเท่ากันแทน
+        if (total <= 0) {
+          return Math.floor(Math.random() * remainingIds.length);
+        }
 
         let rand = Math.random() * total;
-        for (let i = 0; i < SLICE_COUNT; i++) {
-          if (settings.weights[i] <= 0) continue;
-          rand -= settings.weights[i];
+        for (let i = 0; i < weights.length; i++) {
+          if (weights[i] <= 0) continue;
+          rand -= weights[i];
           if (rand <= 0) return i;
         }
-        return settings.weights.findIndex((w) => w > 0);
+        return weights.findIndex((w) => w > 0);
       }
 
       function getVisualRotationDeg() {
@@ -1667,38 +1983,46 @@
 
       function spinWheel() {
         if (isSpinning) return;
+
+        // หากครบ 3 รอบแล้ว ปุ่มหมุนจะทำหน้าที่รีเซ็ตเล่นใหม่
+        if (pickedIds.length >= MAX_ROUNDS) {
+          resetGame();
+          return;
+        }
+
         initAudio();
         closeModal(resultModal);
+        resetWheelRotationInstant();
 
         isSpinning = true;
         spinBtn.disabled = true;
         hubBtn.disabled = true;
         spinBtn.textContent = 'กำลังหมุน... ✨';
 
-        const winnerIdx = pickWeightedIndex();
+        const count = remainingIds.length;
+        const sliceDeg = 360 / count;
+        const winnerPos = pickWeightedRemainingPos();
+        pendingWinnerId = remainingIds[winnerPos];
 
-        // สุ่มตำแหน่งตกภายในช่อง (12° ถึง 60° จากทั้งหมด 72° เพื่อไม่ให้คาบเส้น)
-        const randomOffset = 12 + Math.random() * 48;
-        const targetThetaFromTop = winnerIdx * SLICE_DEG + randomOffset;
+        // สุ่มตำแหน่งตกภายในช่อง (15% ถึง 85% ของช่อง เพื่อไม่ให้คาบเส้น)
+        const margin = sliceDeg * 0.15;
+        const randomOffset = margin + Math.random() * (sliceDeg - margin * 2);
+        const targetThetaFromTop = winnerPos * sliceDeg + randomOffset;
 
-        // คำนวณมุมหมุนตามเข็มนาฬิกาเพื่อให้ targetThetaFromTop มาหยุดที่ 12 นาฬิกา (0°)
+        // หมุนตามเข็มนาฬิกา 5–7 รอบเต็ม + มุมที่ทำให้ targetThetaFromTop มาหยุดที่ 12 นาฬิกา (0°)
         const desiredMod = (360 - (targetThetaFromTop % 360)) % 360;
-        const currentMod = ((currentRotation % 360) + 360) % 360;
-        const delta = (desiredMod - currentMod + 360) % 360;
-        const extraSpins = (6 + Math.floor(Math.random() * 3)) * 360; // 6–8 รอบเต็ม
+        const extraSpins = (5 + Math.floor(Math.random() * 3)) * 360;
+        const finalRotation = extraSpins + desiredMod;
 
-        currentRotation += extraSpins + delta;
-
-        // หมุนลื่นไหลด้วย CSS transition (5.4 วินาที)
-        wheelSvg.style.transition = 'transform 5.4s cubic-bezier(0.12, 0.82, 0.16, 1)';
-        wheelSvg.style.transform = `rotate(${currentRotation}deg)`;
+        wheelSvg.style.transition = 'transform 5.0s cubic-bezier(0.12, 0.82, 0.16, 1)';
+        wheelSvg.style.transform = `rotate(${finalRotation}deg)`;
 
         // ตรวจจับการผ่านเส้นแบ่งช่องเพื่อเล่นเสียงติ๊กและขยับเข็มชี้
-        let lastSlice = Math.floor(((360 - getVisualRotationDeg()) % 360) / SLICE_DEG);
+        let lastSlice = Math.floor(((360 - getVisualRotationDeg()) % 360) / sliceDeg);
         function trackTicks() {
           if (!isSpinning) return;
           const deg = getVisualRotationDeg();
-          const slice = Math.floor(((360 - deg) % 360) / SLICE_DEG);
+          const slice = Math.floor(((360 - deg) % 360) / sliceDeg);
           if (slice !== lastSlice) {
             lastSlice = slice;
             playTick();
@@ -1708,7 +2032,6 @@
         }
         tickRafId = requestAnimationFrame(trackTicks);
 
-        // จบการหมุน (รองรับทั้ง transitionend และ fallback timer)
         let finished = false;
         function finishSpin() {
           if (finished) return;
@@ -1723,48 +2046,110 @@
 
           playWinChime();
           launchConfetti();
-          setTimeout(() => showResult(winnerIdx), 350);
+          setTimeout(() => showResult(pendingWinnerId), 320);
         }
 
         wheelSvg.addEventListener('transitionend', finishSpin, { once: true });
-        setTimeout(finishSpin, 5600);
+        setTimeout(finishSpin, 5200);
       }
 
       spinBtn.addEventListener('click', spinWheel);
       hubBtn.addEventListener('click', spinWheel);
+      subResetBtn.addEventListener('click', resetGame);
 
       /* =======================================================
-         8. แสดงตั๋วเครื่องบินผลลัพธ์ (Boarding Pass Modal)
+         8. ตั๋วเครื่องบินผลลัพธ์ & การคัดออก & สรุปผล 3 รอบ
       ======================================================== */
-      function openModal(el) {
-        el.classList.add('open');
-      }
+      function openModal(el) { el.classList.add('open'); }
+      function closeModal(el) { el.classList.remove('open'); }
 
-      function closeModal(el) {
-        el.classList.remove('open');
-      }
+      function showResult(destId) {
+        const dest = DESTINATIONS[destId];
+        const currentRound = pickedIds.length + 1;
 
-      function showResult(index) {
-        const dest = DESTINATIONS[index];
         ticketHeader.style.background = dest.color;
-        ticketHeaderCode.textContent = dest.code;
+        ticketRoundBadge.textContent = `รอบที่ ${currentRound} / ${MAX_ROUNDS}`;
         ticketRouteCode.textContent = dest.code;
         ticketDest.textContent = `${dest.emoji} ${dest.name}`;
         ticketDestEn.textContent = dest.en;
         ticketPassenger.textContent = settings.passenger;
         ticketDate.textContent = settings.date;
         ticketMessage.textContent = settings.message;
+
+        if (currentRound < MAX_ROUNDS) {
+          ticketActionBtn.textContent = 'เอาอันนี้ออก & หมุนรอบถัดไป';
+        } else {
+          ticketActionBtn.textContent = 'ดูสรุปผลทั้ง 3 รอบ ✨';
+        }
+
         openModal(resultModal);
       }
 
-      spinAgainBtn.addEventListener('click', () => {
+      function commitWinnerAndContinue() {
+        if (pendingWinnerId === null) {
+          closeModal(resultModal);
+          return;
+        }
+
+        const winnerId = pendingWinnerId;
+        pendingWinnerId = null;
+
+        // คัดประเทศที่หมุนได้ออกและเก็บลงรายการ
+        remainingIds = remainingIds.filter((id) => id !== winnerId);
+        pickedIds.push(winnerId);
+
         closeModal(resultModal);
-        setTimeout(spinWheel, 220);
+        resetWheelRotationInstant();
+        buildWheelSVG();
+        updateWheelUI();
+
+        if (pickedIds.length >= MAX_ROUNDS) {
+          setTimeout(showSummaryModal, 240);
+        }
+      }
+
+      ticketActionBtn.addEventListener('click', commitWinnerAndContinue);
+      resultModal.addEventListener('click', (e) => {
+        if (e.target === resultModal) commitWinnerAndContinue();
       });
 
-      closeResultBtn.addEventListener('click', () => closeModal(resultModal));
-      resultModal.addEventListener('click', (e) => {
-        if (e.target === resultModal) closeModal(resultModal);
+      function showSummaryModal() {
+        summaryPassengerBadge.textContent = `สำหรับ ${settings.passenger} 🤍`;
+        summaryMessage.textContent = settings.message;
+
+        summaryPickedList.innerHTML = '';
+        pickedIds.forEach((id, idx) => {
+          const dest = DESTINATIONS[id];
+          const item = document.createElement('div');
+          item.className = 'summary-picked-item';
+          item.style.background = dest.color;
+          item.innerHTML = `
+            <span class="summary-rank">${idx + 1}</span>
+            <div class="summary-dest-info">
+              <span class="summary-dest-name">${dest.emoji} ${dest.name}</span>
+              <span class="summary-dest-en">${dest.en}</span>
+            </div>
+            <span class="summary-code">${dest.code}</span>
+          `;
+          summaryPickedList.appendChild(item);
+        });
+
+        summaryRemainingList.innerHTML = '';
+        remainingIds.forEach((id) => {
+          const dest = DESTINATIONS[id];
+          const chip = document.createElement('span');
+          chip.className = 'remaining-chip';
+          chip.textContent = `${dest.emoji} ${dest.name} (${dest.code})`;
+          summaryRemainingList.appendChild(chip);
+        });
+
+        openModal(summaryModal);
+      }
+
+      closeSummaryBtn.addEventListener('click', () => closeModal(summaryModal));
+      summaryResetBtn.addEventListener('click', resetGame);
+      summaryModal.addEventListener('click', (e) => {
+        if (e.target === summaryModal) closeModal(summaryModal);
       });
 
       /* =======================================================
@@ -1785,7 +2170,7 @@
       function launchConfetti() {
         const colors = ['#FFD6E0', '#D6EEFF', '#FFE5CC', '#E8D6FF', '#D6F5E3', '#FF9A9E', '#F67280'];
         confettiPieces = [];
-        for (let i = 0; i < 90; i++) {
+        for (let i = 0; i < 85; i++) {
           confettiPieces.push({
             x: window.innerWidth / 2 + (Math.random() - 0.5) * 140,
             y: window.innerHeight * 0.42,
@@ -1812,9 +2197,7 @@
           p.vy += 0.32;
           p.vx *= 0.99;
           p.rot += p.vRot;
-          if (p.y > confettiCanvas.height * 0.72) {
-            p.opacity -= 0.025;
-          }
+          if (p.y > confettiCanvas.height * 0.72) p.opacity -= 0.025;
 
           if (p.opacity > 0 && p.y < confettiCanvas.height + 20) {
             alive = true;
@@ -1912,6 +2295,7 @@
         settings.date = inputDate.value.trim() || DEFAULT_SETTINGS.date;
         settings.message = inputMessage.value.trim() || DEFAULT_SETTINGS.message;
         saveSettings();
+        updateWheelUI();
         closeModal(secretModal);
       });
 
@@ -1929,8 +2313,9 @@
         if (e.target === secretModal) closeModal(secretModal);
       });
 
-      // เริ่มต้นวาดวงล้อ
+      // เริ่มต้นวาดวงล้อและอัปเดตหน้าจอ
       buildWheelSVG();
+      updateWheelUI();
     })();
   </script>
 </body>

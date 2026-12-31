@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ถึง หมูอ้วง 🤍 | ทริปหน้าไปไหนดีน้า?</title>
+  <style>
+    /* =========================================================
+       1. ตัวแปรสีและค่าเริ่มต้น (Design Tokens & Reset)
+    ========================================================== */
+    :root {
+      --bg-start: #FFFBF8;
+      --bg-end: #FFF0F5;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #4A3F4B;
+      --text-muted: #847286;
+      --text-light: #B6A4B8;
+      --accent-start: #FF9A9E;
+      --accent-end: #F67280;
+      --accent-soft: #FFF0F4;
+      --accent-border: #FFD6E0;
+      --accent-shadow: rgba(246, 114, 128, 0.34);
+      --border-soft: rgba(74, 63, 75, 0.08);
+      --backdrop: rgba(58, 42, 46, 0.45);
+      --font-thai: 'Hiragino Sans', 'Sukhumvit Set', 'Thonburi', 'Sarabun', 'Kanit', 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: var(--font-thai);
+      color: var(--text-main);
+      background: linear-gradient(155deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      background-attachment: fixed;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================
+       2. การสลับหน้าจอ (View Transitions)
+    ========================================================== */
+    .view-container {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .view {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view.hidden {
+      display: none;
+    }
+
+    .view.fade-out {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .view.fade-in {
+      animation: viewEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes viewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* การ์ดหลักตรงกลางหน้าจอ */
+    .app-card {
+      position: relative;
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 32px 24px 28px;
+      box-shadow:
+        0 20px 50px rgba(155, 110, 120, 0.12),
+        0 2px 10px rgba(155, 110, 120, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* =========================================================
+       3. หน้าจอที่ 1: Intro Story View (ความทรงจำปี 2026)
+    ========================================================== */
+    .story-card {
+      min-height: 440px;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 30px 26px 28px;
+    }
+
+    /* จุดบอกความคืบหน้า (Progress Dots) */
+    .story-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .story-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #EFE1E5;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.28s ease, background 0.28s ease;
+    }
+
+    .story-dot.active {
+      width: 26px;
+      background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    }
+
+    .story-dot.passed {
+      background: #F6BCC6;
+    }
+
+    /* พื้นที่สไลด์เนื้อหา */
+    .story-stage {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+    }
+
+    .story-slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .story-slide.active {
+      display: flex;
+      animation: slideFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .story-icon-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.35rem;
+      line-height: 1;
+      background: #FFF0F4;
+      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.7), 0 10px 22px rgba(246, 114, 128, 0.14);
+      margin-bottom: 4px;
+    }
+
+    .story-icon-circle.peach { background: #FFECE0; }
+    .story-icon-circle.sky { background: #E3F2FF; }
+    .story-icon-circle.lavender { background: #F1E6FF; }
+    .story-icon-circle.mint { background: #E2F8EC; }
+
+    .memory-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: var(--accent-soft);
+      color: #C95365;
+      border: 1px solid var(--accent-border);
+    }
+
+    .memory-badge.peach {
+      background: #FFF3EB;
+      color: #C46B3B;
+      border-color: #FFDCC7;
+    }
+
+    .memory-badge.sky {
+      background: #EEF7FF;
+      color: #3E7CB1;
+      border-color: #CFE7FF;
+    }
+
+    .story-title {
+      font-size: clamp(1.38rem, 4.8vw, 1.7rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    .story-text {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 340px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* ปุ่มควบคุม Intro Story */
+    .story-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .story-nav-btn {
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-family: var(--font-thai);
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, opacity 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .story-btn-back {
+      border: 1px solid #EAE0E3;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      min-width: 104px;
+    }
+
+    .story-btn-back:hover:not(:disabled) {
+      background: #FAF5F6;
+      color: var(--text-main);
+    }
+
+    .story-btn-back:disabled {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .story-btn-next {
+      flex: 1;
+      max-width: 190px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px var(--accent-shadow);
+    }
+
+    .story-btn-next.full-cta {
+      max-width: 100%;
+      padding: 15px 24px;
+      font-size: 1.04rem;
+    }
+
+    .story-btn-next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(246, 114, 128, 0.42);
+    }
+
+    .story-btn-next:active,
+    .story-btn-back:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================
+       4. หน้าจอที่ 2: Travel Wheel View (วงล้อสุ่มทริป)
+    ========================================================== */
+    .wheel-card {
+      gap: 20px;
+    }
+
+    /* ปุ่มเปิด/ปิดเสียงมุมขวาบน */
+    .mute-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .mute-btn:hover {
+      background: #FFF2F4;
+    }
+
+    .mute-btn:active {
+      transform: scale(0.92);
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 0 24px;
+    }
+
+    .special-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #D15B6B;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 2px;
+    }
+
+    .title {
+      font-size: clamp(1.42rem, 5vw, 1.82rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    /* ทริกเกอร์โหมดลับ (ไม่มีเคอร์เซอร์หรือเส้นขอบให้รู้ว่าเป็นปุ่ม) */
+    .secret-trigger {
+      display: inline-block;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: default;
+    }
+
+    .subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* พื้นที่วงล้อ SVG */
+    .wheel-stage {
+      position: relative;
+      width: 100%;
+      max-width: 336px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 8px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 34px;
+      height: 40px;
+      filter: drop-shadow(0 4px 6px rgba(74, 59, 59, 0.2));
+      pointer-events: none;
+      transform-origin: 50% 8px;
+    }
+
+    .wheel-pointer.tick {
+      animation: pointerTick 0.11s ease-out;
+    }
+
+    @keyframes pointerTick {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      45% { transform: translateX(-50%) rotate(-12deg); }
+      100% { transform: translateX(-50%) rotate(0deg); }
+    }
+
+    .wheel-rim-shadow {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow:
+        0 14px 32px rgba(155, 110, 120, 0.18),
+        0 4px 10px rgba(155, 110, 120, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #wheelSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      transform: rotate(0deg);
+      will-change: transform;
+    }
+
+    /* ปุ่มตรงกลางวงล้อ */
+    .wheel-hub {
+      position: absolute;
+      top: calc(50% + 4px);
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid #FFE4E8;
+      box-shadow: 0 4px 12px rgba(74, 59, 59, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.15rem;
+      color: var(--accent-end);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wheel-hub:hover:not(:disabled) {
+      transform: translate(-50%, -50%) scale(1.06);
+      box-shadow: 0 6px 16px rgba(246, 114, 128, 0.25);
+    }
+
+    .wheel-hub:active:not(:disabled) {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    .wheel-hub:disabled {
+      cursor: default;
+    }
+
+    /* ปุ่มหมุนหลัก */
+    .spin-btn {
+      width: 100%;
+      max-width: 260px;
+      padding: 15px 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
+      color: #FFFFFF;
+      font-family: var(--font-thai);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 24px var(--accent-shadow);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(246, 114, 128, 0.42);
+    }
+
+    .spin-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .spin-btn:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ปุ่มกลับไปอ่านข้อความอีกครั้ง */
+    .replay-btn {
+      margin-top: -6px;
+      background: none;
+      border: none;
+      font-family: var(--font-thai);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .replay-btn:hover {
+      color: #C95365;
+      background: #FFF3F6;
+    }
+
+    /* หัวใจจางๆ ด้านล่างสุด (ทริกเกอร์โหมดลับ) */
+    .footer-heart {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: rgba(140, 122, 134, 0.24);
+      line-height: 1;
+      padding: 6px 14px;
+    }
+
+    /* =========================================================
+       5. Canvas พลุกระดาษ (Confetti Overlay)
+    ========================================================== */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* =========================================================
+       6. ระบบ Modal พื้นฐาน
+    ========================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--backdrop);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 400px;
+      transform: translateY(14px) scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    /* =========================================================
+       7. Modal ผลลัพธ์: ตั๋วเครื่องบิน (Boarding Pass)
+    ========================================================== */
+    .ticket {
+      background: #FFFFFF;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(58, 42, 46, 0.28);
+    }
+
+    .ticket-header {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--text-main);
+      background: #FFD6E0;
+    }
+
+    .ticket-body {
+      padding: 24px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .ticket-route {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .airport-code {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .route-line {
+      flex: 1;
+      max-width: 92px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-light);
+      font-size: 1.05rem;
+    }
+
+    .route-line::before,
+    .route-line::after {
+      content: '';
+      flex: 1;
+      border-top: 2px dashed #E5D6D8;
+    }
+
+    .ticket-dest {
+      font-size: 1.72rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .ticket-dest-en {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-top: -8px;
+    }
+
+    .ticket-divider {
+      position: relative;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      background: #FFFFFF;
+    }
+
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #5E4E52;
+      transform: translateY(-50%);
+    }
+
+    .ticket-divider::before { left: -11px; }
+    .ticket-divider::after { right: -11px; }
+
+    .ticket-divider-line {
+      width: 100%;
+      border-top: 2px dashed #E8DCDE;
+    }
+
+    .ticket-footer {
+      padding: 16px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ticket-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+      text-align: left;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .detail-item:nth-child(even) {
+      text-align: right;
+    }
+
+    .detail-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .detail-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .ticket-message {
+      background: #FFF6F7;
+      border: 1px solid #FDE2E6;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.65;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .ticket-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-family: var(--font-thai);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+      line-height: 1.4;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px var(--accent-shadow);
+    }
+
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      border: 1px solid #E8DCDE;
+      background: #FFFFFF;
+      color: var(--text-muted);
+    }
+
+    .btn-secondary:hover {
+      background: #FAF5F6;
+      color: var(--text-main);
+    }
+
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* =========================================================
+       8. Modal ตั้งค่าลับ (Secret Mode)
+    ========================================================== */
+    .secret-dialog {
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(58, 42, 46, 0.28);
+      max-height: 90dvh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: left;
+    }
+
+    .secret-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .secret-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .secret-close-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #F6F1F2;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .secret-close-x:hover {
+      background: #ECE4E6;
+      color: var(--text-main);
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #F3DCE0;
+      background: #FFF7F8;
+      color: var(--text-main);
+      font-family: var(--font-thai);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: #FFEBEF;
+      border-color: #F6B8C3;
+    }
+
+    .slider-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #FAF7F7;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .slider-name {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .slider-pct {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFE4E8;
+      color: #C94A5A;
+    }
+
+    .slider-pct.zero {
+      background: #EAE5E6;
+      color: #8C7A7A;
+    }
+
+    .slider-input {
+      width: 100%;
+      accent-color: var(--accent-end);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .error-note {
+      display: none;
+      font-size: 0.78rem;
+      color: #D14343;
+      background: #FFF0F0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .error-note.show { display: block; }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 16px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #E5DADC;
+      background: #FAF8F8;
+      font-family: var(--font-thai);
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent-end);
+      background: #FFFFFF;
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    .secret-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-ghost {
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1px solid #F3DCE0;
+      background: #FFF7F8;
+      color: #C94A5A;
+      font-family: var(--font-thai);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-ghost:hover { background: #FFEBEF; }
+    .btn-ghost:active { transform: scale(0.97); }
+
+    .secret-actions .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ปรับสำหรับหน้าจอมือถือขนาดเล็ก */
+    @media (max-width: 400px) {
+      .app-card {
+        padding: 26px 18px 24px;
+        border-radius: 26px;
+      }
+
+      .story-card {
+        min-height: 410px;
+        padding: 26px 20px 24px;
+      }
+
+      .wheel-hub {
+        width: 50px;
+        height: 50px;
+        font-size: 1rem;
+      }
+
+      .ticket-body,
+      .ticket-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas สำหรับพลุกระดาษตอนหมุนเสร็จ -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="view-container">
+    <!-- =========================================================
+         VIEW 1: Intro Story View (การ์ดความทรงจำปี 2026)
+    ========================================================== -->
+    <section id="introView" class="view fade-in" aria-label="ข้อความความทรงจำปี 2026">
+      <div class="app-card story-card">
+        <!-- จุดบอกความคืบหน้า -->
+        <div id="storyDots" class="story-dots" role="tablist" aria-label="ลำดับหน้าข้อความ"></div>
+
+        <!-- เนื้อหาแต่ละการ์ด -->
+        <div class="story-stage">
+          <!-- Card 1 -->
+          <article class="story-slide active" data-step="0">
+            <div class="story-icon-circle">💌</div>
+            <h1 class="story-title">ถึง หมูอ้วง 🤍</h1>
+            <p class="story-text">
+              สวัสดีส่งท้ายปี 2026 นะค้าบ ก่อนจะไปลุ้นว่าทริปหน้าเราจะไปไหนกัน... มาแวะเปิดดูความทรงจำดีๆ ของปีนี้กันแป๊บนึงนะ
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="story-slide" data-step="1">
+            <div class="story-icon-circle peach">🏙️</div>
+            <span class="memory-badge peach">เมษายน 2026</span>
+            <h2 class="story-title">เซี่ยงไฮ้ (Shanghai)</h2>
+            <p class="story-text">
+              เดือนเมษา... เราได้ไปตะลุยเซี่ยงไฮ้ด้วยกัน ขอบคุณที่คอยเดินข้างๆ กินของอร่อย และเป็นตากล้อง/นางแบบที่น่ารักที่สุดเลยนะ
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="story-slide" data-step="2">
+            <div class="story-icon-circle sky">🗼</div>
+            <span class="memory-badge sky">กรกฎาคม 2026</span>
+            <h2 class="story-title">โตเกียว (Tokyo)</h2>
+            <p class="story-text">
+              เดือนกรกฎา...เป็นเดือนเกิดของหมูอ้วง ทริปที่พิเศษมาก ที่เราทั้งคู่สู้ชีวิต แม้ว่าจะต้องหลับหน้าล็อบบี้ก็ตาม มีความสุขที่สุดเยย
+            </p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="story-slide" data-step="3">
+            <div class="story-icon-circle lavender">✨</div>
+            <h2 class="story-title">ขอบคุณสำหรับปี 2026</h2>
+            <p class="story-text">
+              ไม่ว่าจะไปกี่ประเทศ หรือที่ไหนบนโลก แค่มีหมูอ้วงไปด้วย ทริปนั้นก็เป็นที่ที่ดีที่สุดสำหรับพี่เสมอนะ
+            </p>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="story-slide" data-step="4">
+            <div class="story-icon-circle mint">✈️</div>
+            <h2 class="story-title">พร้อมหรือยังสำหรับปี 2027?</h2>
+            <p class="story-text">
+              มาลองหมุนวงล้อดูกันเถอะว่า... ทริปถัดไปของเราสองคนจะเป็นที่ไหนดี!
+            </p>
+          </article>
+        </div>
+
+        <!-- ปุ่มย้อนกลับ / ถัดไป -->
+        <div class="story-nav">
+          <button id="storyBackBtn" class="story-nav-btn story-btn-back" type="button" disabled>
+            ← ย้อนกลับ
+          </button>
+          <button id="storyNextBtn" class="story-nav-btn story-btn-next" type="button">
+            ถัดไป →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: Travel Wheel View (วงล้อสุ่มสถานที่ท่องเที่ยว)
+    ========================================================== -->
+    <section id="wheelView" class="view hidden" aria-label="วงล้อสุ่มสถานที่ท่องเที่ยว">
+      <main class="app-card wheel-card">
+        <!-- ปุ่มเปิด/ปิดเสียง -->
+        <button id="muteBtn" class="mute-btn" type="button" aria-label="เปิดหรือปิดเสียง" title="เปิด/ปิดเสียง">
+          🔊
+        </button>
+
+        <!-- หัวเรื่อง -->
+        <header class="header">
+          <div class="special-badge">เซอร์ไพรส์พิเศษสำหรับ หมูอ้วง 🤍</div>
+          <h1 class="title">
+            ทริปหน้าไปไหนดีน้า? <span id="secretPlane" class="secret-trigger">✈️</span>
+          </h1>
+          <p class="subtitle">กดปุ่มด้านล่างแล้วลุ้นไปด้วยกันเลย</p>
+        </header>
+
+        <!-- พื้นที่วงล้อ SVG -->
+        <div class="wheel-stage">
+          <!-- เข็มชี้ด้านบน (12 นาฬิกา) -->
+          <svg class="wheel-pointer" id="wheelPointer" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 40L3.5 11.5C1.8 8.2 4.2 4.2 7.9 4.2H28.1C31.8 4.2 34.2 8.2 32.5 11.5L18 40Z" fill="#F67280" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+            <circle cx="18" cy="12" r="3.2" fill="#FFFFFF" />
+          </svg>
+
+          <!-- ตัววงล้อ SVG -->
+          <div class="wheel-rim-shadow">
+            <svg id="wheelSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="วงล้อสุ่มสถานที่ท่องเที่ยว"></svg>
+          </div>
+
+          <!-- ปุ่มตรงกลางวงล้อ -->
+          <button id="hubBtn" class="wheel-hub" type="button" aria-label="หมุนวงล้อ">
+            ♥
+          </button>
+        </div>
+
+        <!-- ปุ่มหมุนหลัก -->
+        <button id="spinBtn" class="spin-btn" type="button">
+          หมุนเลย! ✨
+        </button>
+
+        <!-- ปุ่มกลับไปอ่านข้อความอีกครั้ง -->
+        <button id="replayStoryBtn" class="replay-btn" type="button">
+          📖 อ่านข้อความอีกครั้ง
+        </button>
+      </main>
+
+      <!-- หัวใจจางๆ ด้านล่างสุด (ทริกเกอร์โหมดลับ) -->
+      <div id="secretHeart" class="footer-heart secret-trigger" aria-hidden="true">♡</div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: ตั๋วเครื่องบินผลลัพธ์ (Boarding Pass)
+  ========================================================== -->
+  <div id="resultModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ticketDest">
+    <div class="modal-dialog">
+      <div class="ticket">
+        <div id="ticketHeader" class="ticket-header">
+          <span>BOARDING PASS</span>
+          <span id="ticketHeaderCode">NRT</span>
+        </div>
+
+        <div class="ticket-body">
+          <div class="ticket-route">
+            <span class="airport-code">BKK</span>
+            <span class="route-line">✈️</span>
+            <span id="ticketRouteCode" class="airport-code">NRT</span>
+          </div>
+          <div id="ticketDest" class="ticket-dest">🗼 โตเกียว</div>
+          <div id="ticketDestEn" class="ticket-dest-en">TOKYO</div>
+        </div>
+
+        <div class="ticket-divider" aria-hidden="true">
+          <div class="ticket-divider-line"></div>
+        </div>
+
+        <div class="ticket-footer">
+          <div class="ticket-details">
+            <div class="detail-item">
+              <span class="detail-label">ผู้โดยสาร (PASSENGER)</span>
+              <span id="ticketPassenger" class="detail-value">หมูอ้วง</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">วันเดินทาง (DATE)</span>
+              <span id="ticketDate" class="detail-value">2027 (รอเลือกวันนะ)</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">GATE</span>
+              <span class="detail-value">LOVE-01</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">SEAT</span>
+              <span class="detail-value">BESIDE YOU</span>
+            </div>
+          </div>
+
+          <div id="ticketMessage" class="ticket-message">
+            เย้! ทริปหน้าเตรียมแพ็คกระเป๋าไปเที่ยวด้วยกันนะหมูอ้วง 🤍
+          </div>
+
+          <div class="ticket-actions">
+            <button id="spinAgainBtn" class="btn-primary" type="button">หมุนใหม่อีกครั้ง</button>
+            <button id="closeResultBtn" class="btn-secondary" type="button">ปิดหน้าต่าง</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: ตั้งค่าลับ (Secret Mode)
+  ========================================================== -->
+  <div id="secretModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
+    <div class="modal-dialog secret-dialog">
+      <div class="secret-header">
+        <h2 id="secretTitle" class="secret-title">ตั้งค่าลับ 🤫</h2>
+        <button id="closeSecretX" class="secret-close-x" type="button" aria-label="ปิด">✕</button>
+      </div>
+
+      <!-- ปุ่มสูตรลัด -->
+      <div>
+        <span class="section-label">สูตรลัด</span>
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" data-preset="lessKorea">สุ่มเท่ากัน (เกาหลี 5%)</button>
+          <button type="button" class="preset-btn" data-preset="focus">เน้นปักกิ่ง/ฮอกไกโด (40/40/10/10/0)</button>
+          <button type="button" class="preset-btn" data-preset="lock2">ล็อกปักกิ่ง/ฮอกไกโด 50/50</button>
+          <button type="button" class="preset-btn" data-preset="equal">สุ่มเท่ากันหมด 20%</button>
+        </div>
+      </div>
+
+      <!-- แถบปรับโอกาสออก -->
+      <div>
+        <span class="section-label">ปรับน้ำหนักโอกาสออก (0–100)</span>
+        <div id="sliderList" class="slider-list"></div>
+        <div id="weightError" class="error-note">กรุณาตั้งค่าอย่างน้อย 1 ประเทศให้มากกว่า 0 ครับ</div>
+      </div>
+
+      <!-- ข้อความบนตั๋ว -->
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="inputPassenger">ชื่อผู้โดยสาร</label>
+          <input id="inputPassenger" type="text" maxlength="40" placeholder="หมูอ้วง" />
+        </div>
+        <div class="form-field">
+          <label for="inputDate">วันเดินทาง</label>
+          <input id="inputDate" type="text" maxlength="30" placeholder="2027 (รอเลือกวันนะ)" />
+        </div>
+        <div class="form-field">
+          <label for="inputMessage">ข้อความหวานๆ</label>
+          <textarea id="inputMessage" maxlength="160" placeholder="เย้! ทริปหน้าเตรียมแพ็คกระเป๋าไปเที่ยวด้วยกันนะหมูอ้วง 🤍"></textarea>
+        </div>
+      </div>
+
+      <div class="secret-actions">
+        <button id="resetSecretBtn" class="btn-ghost" type="button">รีเซ็ต</button>
+        <button id="cancelSecretBtn" class="btn-secondary" type="button">ยกเลิก</button>
+        <button id="saveSecretBtn" class="btn-primary" type="button">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================
+         1. ระบบ Intro Story View & การสลับหน้าจอ
+      ======================================================== */
+      const introView = document.getElementById('introView');
+      const wheelView = document.getElementById('wheelView');
+      const storySlides = Array.from(document.querySelectorAll('.story-slide'));
+      const storyDotsContainer = document.getElementById('storyDots');
+      const storyBackBtn = document.getElementById('storyBackBtn');
+      const storyNextBtn = document.getElementById('storyNextBtn');
+      const replayStoryBtn = document.getElementById('replayStoryBtn');
+
+      let currentStoryIndex = 0;
+      const totalStories = storySlides.length;
+
+      // สร้างจุด Progress Dots
+      function buildStoryDots() {
+        storyDotsContainer.innerHTML = '';
+        for (let i = 0; i < totalStories; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'story-dot';
+          dot.setAttribute('aria-label', `ไปหน้าที่ ${i + 1}`);
+          dot.addEventListener('click', () => goToStory(i));
+          storyDotsContainer.appendChild(dot);
+        }
+      }
+
+      function updateStoryUI() {
+        storySlides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx === currentStoryIndex);
+        });
+
+        const dots = storyDotsContainer.querySelectorAll('.story-dot');
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === currentStoryIndex);
+          dot.classList.toggle('passed', idx < currentStoryIndex);
+        });
+
+        storyBackBtn.disabled = currentStoryIndex === 0;
+
+        if (currentStoryIndex === totalStories - 1) {
+          storyNextBtn.textContent = 'ไปหมุนวงล้อกันเลย! 🎡';
+          storyNextBtn.classList.add('full-cta');
+        } else {
+          storyNextBtn.textContent = 'ถัดไป →';
+          storyNextBtn.classList.remove('full-cta');
+        }
+      }
+
+      function goToStory(index) {
+        if (index < 0 || index >= totalStories) return;
+        currentStoryIndex = index;
+        updateStoryUI();
+      }
+
+      function switchView(fromEl, toEl) {
+        fromEl.classList.remove('fade-in');
+        fromEl.classList.add('fade-out');
+        setTimeout(() => {
+          fromEl.classList.add('hidden');
+          fromEl.classList.remove('fade-out');
+          toEl.classList.remove('hidden');
+          toEl.classList.add('fade-in');
+        }, 320);
+      }
+
+      storyBackBtn.addEventListener('click', () => {
+        if (currentStoryIndex > 0) {
+          goToStory(currentStoryIndex - 1);
+        }
+      });
+
+      storyNextBtn.addEventListener('click', () => {
+        if (currentStoryIndex < totalStories - 1) {
+          goToStory(currentStoryIndex + 1);
+        } else {
+          initAudio();
+          switchView(introView, wheelView);
+        }
+      });
+
+      replayStoryBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        currentStoryIndex = 0;
+        updateStoryUI();
+        switchView(wheelView, introView);
+      });
+
+      buildStoryDots();
+      updateStoryUI();
+
+      /* =======================================================
+         2. ข้อมูลจุดหมายปลายทาง (5 ช่อง ช่องละ 72 องศา)
+      ======================================================== */
+      const DESTINATIONS = [
+        { name: 'โตเกียว', en: 'TOKYO', code: 'NRT', emoji: '🗼', color: '#FFD6E0' },
+        { name: 'ฮอกไกโด', en: 'HOKKAIDO', code: 'CTS', emoji: '❄️', color: '#D6EEFF' },
+        { name: 'ปักกิ่ง', en: 'BEIJING', code: 'PEK', emoji: '🏮', color: '#FFE5CC' },
+        { name: 'เกาหลี', en: 'KOREA', code: 'ICN', emoji: '🌸', color: '#E8D6FF' },
+        { name: 'ไต้หวัน', en: 'TAIWAN', code: 'TPE', emoji: '🧋', color: '#D6F5E3' }
+      ];
+
+      const SLICE_COUNT = DESTINATIONS.length;
+      const SLICE_DEG = 360 / SLICE_COUNT; // 72 องศา
+      const STORAGE_KEY = 'surprise_wheel_v2027_moouang_v2';
+
+      // สูตรลัดค่าน้ำหนัก [โตเกียว, ฮอกไกโด, ปักกิ่ง, เกาหลี, ไต้หวัน]
+      const PRESETS = {
+        lessKorea: [19, 19, 19, 4, 19], // รวม 80 -> 4 ที่ 23.75% เท่ากัน, เกาหลี 5.00%
+        focus: [10, 40, 40, 0, 10],     // เน้นปักกิ่ง & ฮอกไกโด (40/40)
+        lock2: [0, 50, 50, 0, 0],       // ล็อกปักกิ่ง / ฮอกไกโด (50/50)
+        equal: [20, 20, 20, 20, 20]     // สุ่มเท่ากันหมด (20%)
+      };
+
+      const DEFAULT_SETTINGS = {
+        weights: [...PRESETS.lessKorea],
+        passenger: 'หมูอ้วง',
+        date: '2027 (รอเลือกวันนะ)',
+        message: 'เย้! ทริปหน้าเตรียมแพ็คกระเป๋าไปเที่ยวด้วยกันนะหมูอ้วง 🤍'
+      };
+
+      /* =======================================================
+         3. การโหลดและบันทึกการตั้งค่า (localStorage)
+      ======================================================== */
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_SETTINGS, weights: [...DEFAULT_SETTINGS.weights] };
+          const parsed = JSON.parse(raw);
+          const validWeights =
+            Array.isArray(parsed.weights) &&
+            parsed.weights.length === SLICE_COUNT &&
+            parsed.weights.every((w) => typeof w === 'number' && w >= 0) &&
+            parsed.weights.reduce((a, b) => a + b, 0) > 0;
+
+          return {
+            weights: validWeights ? parsed.weights : [...DEFAULT_SETTINGS.weights],
+            passenger: typeof parsed.passenger === 'string' && parsed.passenger.trim() ? parsed.passenger : DEFAULT_SETTINGS.passenger,
+            date: typeof parsed.date === 'string' && parsed.date.trim() ? parsed.date : DEFAULT_SETTINGS.date,
+            message: typeof parsed.message === 'string' && parsed.message.trim() ? parsed.message : DEFAULT_SETTINGS.message
+          };
+        } catch (err) {
+          return { ...DEFAULT_SETTINGS, weights: [...DEFAULT_SETTINGS.weights] };
+        }
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+        } catch (err) {
+          // ข้ามหากเบราว์เซอร์ปิดการเข้าถึง localStorage
+        }
+      }
+
+      const settings = loadSettings();
+      let draftWeights = [...settings.weights];
+      let currentRotation = 0; // มุมสะสม (องศา) ตามเข็มนาฬิกา
+      let isSpinning = false;
+      let isMuted = false;
+
+      /* =======================================================
+         4. อ้างอิง DOM Elements ของวงล้อและ Modal
+      ======================================================== */
+      const wheelSvg = document.getElementById('wheelSvg');
+      const wheelPointer = document.getElementById('wheelPointer');
+      const spinBtn = document.getElementById('spinBtn');
+      const hubBtn = document.getElementById('hubBtn');
+      const muteBtn = document.getElementById('muteBtn');
+      const secretPlane = document.getElementById('secretPlane');
+      const secretHeart = document.getElementById('secretHeart');
+
+      // Modal ผลลัพธ์
+      const resultModal = document.getElementById('resultModal');
+      const ticketHeader = document.getElementById('ticketHeader');
+      const ticketHeaderCode = document.getElementById('ticketHeaderCode');
+      const ticketRouteCode = document.getElementById('ticketRouteCode');
+      const ticketDest = document.getElementById('ticketDest');
+      const ticketDestEn = document.getElementById('ticketDestEn');
+      const ticketPassenger = document.getElementById('ticketPassenger');
+      const ticketDate = document.getElementById('ticketDate');
+      const ticketMessage = document.getElementById('ticketMessage');
+      const spinAgainBtn = document.getElementById('spinAgainBtn');
+      const closeResultBtn = document.getElementById('closeResultBtn');
+
+      // Modal ตั้งค่าลับ
+      const secretModal = document.getElementById('secretModal');
+      const sliderList = document.getElementById('sliderList');
+      const weightError = document.getElementById('weightError');
+      const inputPassenger = document.getElementById('inputPassenger');
+      const inputDate = document.getElementById('inputDate');
+      const inputMessage = document.getElementById('inputMessage');
+      const saveSecretBtn = document.getElementById('saveSecretBtn');
+      const resetSecretBtn = document.getElementById('resetSecretBtn');
+      const cancelSecretBtn = document.getElementById('cancelSecretBtn');
+      const closeSecretX = document.getElementById('closeSecretX');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+
+      /* =======================================================
+         5. สร้างวงล้อ SVG แบบแม่นยำ (5 ช่องเท่ากัน ช่องละ 72°)
+      ======================================================== */
+      function polarToCartesian(cx, cy, r, angleDeg) {
+        const rad = (angleDeg * Math.PI) / 180;
+        return {
+          x: cx + r * Math.cos(rad),
+          y: cy + r * Math.sin(rad)
+        };
+      }
+
+      function buildWheelSVG() {
+        const cx = 200;
+        const cy = 200;
+        const outerR = 196;
+        const sliceR = 184;
+        const svgNS = 'http://www.w3.org/2000/svg';
+
+        wheelSvg.innerHTML = '';
+
+        // วงกลมขอบขาวด้านนอก
+        const outerCircle = document.createElementNS(svgNS, 'circle');
+        outerCircle.setAttribute('cx', cx);
+        outerCircle.setAttribute('cy', cy);
+        outerCircle.setAttribute('r', outerR);
+        outerCircle.setAttribute('fill', '#FFFFFF');
+        wheelSvg.appendChild(outerCircle);
+
+        // วาดแต่ละช่อง
+        DESTINATIONS.forEach((dest, i) => {
+          const startDeg = i * SLICE_DEG - 90;
+          const endDeg = (i + 1) * SLICE_DEG - 90;
+          const startPt = polarToCartesian(cx, cy, sliceR, startDeg);
+          const endPt = polarToCartesian(cx, cy, sliceR, endDeg);
+
+          const pathData = [
+            `M ${cx} ${cy}`,
+            `L ${startPt.x.toFixed(2)} ${startPt.y.toFixed(2)}`,
+            `A ${sliceR} ${sliceR} 0 0 1 ${endPt.x.toFixed(2)} ${endPt.y.toFixed(2)}`,
+            'Z'
+          ].join(' ');
+
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', pathData);
+          path.setAttribute('fill', dest.color);
+          path.setAttribute('stroke', '#FFFFFF');
+          path.setAttribute('stroke-width', '3.5');
+          path.setAttribute('stroke-linejoin', 'round');
+          wheelSvg.appendChild(path);
+
+          // วางอิโมจิและชื่อประเทศตามแนวกึ่งกลางของช่อง
+          const midDegFromTop = i * SLICE_DEG + SLICE_DEG / 2;
+          const labelGroup = document.createElementNS(svgNS, 'g');
+          labelGroup.setAttribute('transform', `rotate(${midDegFromTop}, ${cx}, ${cy})`);
+
+          const emojiText = document.createElementNS(svgNS, 'text');
+          emojiText.setAttribute('x', cx);
+          emojiText.setAttribute('y', cy - 118);
+          emojiText.setAttribute('text-anchor', 'middle');
+          emojiText.setAttribute('dominant-baseline', 'central');
+          emojiText.setAttribute('font-size', '30');
+          emojiText.textContent = dest.emoji;
+          labelGroup.appendChild(emojiText);
+
+          const nameText = document.createElementNS(svgNS, 'text');
+          nameText.setAttribute('x', cx);
+          nameText.setAttribute('y', cy - 82);
+          nameText.setAttribute('text-anchor', 'middle');
+          nameText.setAttribute('dominant-baseline', 'central');
+          nameText.setAttribute('fill', '#4A3F4B');
+          nameText.setAttribute('font-family', "'Hiragino Sans', 'Sukhumvit Set', 'Thonburi', 'Sarabun', 'Kanit', 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif");
+          nameText.setAttribute('font-size', '18.5');
+          nameText.setAttribute('font-weight', '600');
+          nameText.textContent = dest.name;
+          labelGroup.appendChild(nameText);
+
+          wheelSvg.appendChild(labelGroup);
+        });
+
+        // จุดตกแต่งเล็กๆ รอบขอบขาว (10 จุด)
+        for (let d = 0; d < 10; d++) {
+          const pt = polarToCartesian(cx, cy, 190, d * 36 - 90);
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', pt.x.toFixed(2));
+          dot.setAttribute('cy', pt.y.toFixed(2));
+          dot.setAttribute('r', '2.3');
+          dot.setAttribute('fill', '#F8C6CE');
+          wheelSvg.appendChild(dot);
+        }
+      }
+
+      /* =======================================================
+         6. เสียงเอฟเฟกต์ (Web Audio API)
+      ======================================================== */
+      let audioCtx = null;
+
+      function initAudio() {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          } catch (err) {}
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playTick() {
+        if (isMuted || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.04);
+
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } catch (err) {}
+      }
+
+      function playWinChime() {
+        if (isMuted || !audioCtx) return;
+        try {
+          const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+          const now = audioCtx.currentTime;
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            const t = now + idx * 0.085;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.11, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.42);
+          });
+        } catch (err) {}
+      }
+
+      muteBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        muteBtn.textContent = isMuted ? '🔇' : '🔊';
+      });
+
+      /* =======================================================
+         7. ตรรกะการสุ่มตามน้ำหนักและการหมุนวงล้อ
+      ======================================================== */
+      function pickWeightedIndex() {
+        const total = settings.weights.reduce((sum, w) => sum + w, 0);
+        if (total <= 0) return Math.floor(Math.random() * SLICE_COUNT);
+
+        let rand = Math.random() * total;
+        for (let i = 0; i < SLICE_COUNT; i++) {
+          if (settings.weights[i] <= 0) continue;
+          rand -= settings.weights[i];
+          if (rand <= 0) return i;
+        }
+        return settings.weights.findIndex((w) => w > 0);
+      }
+
+      function getVisualRotationDeg() {
+        const style = window.getComputedStyle(wheelSvg);
+        const transform = style.transform;
+        if (!transform || transform === 'none') return 0;
+        const values = transform.split('(')[1].split(')')[0].split(',');
+        const a = parseFloat(values[0]);
+        const b = parseFloat(values[1]);
+        let angle = Math.atan2(b, a) * (180 / Math.PI);
+        if (angle < 0) angle += 360;
+        return angle;
+      }
+
+      function wigglePointer() {
+        wheelPointer.classList.remove('tick');
+        void wheelPointer.offsetWidth;
+        wheelPointer.classList.add('tick');
+      }
+
+      let tickRafId = null;
+
+      function spinWheel() {
+        if (isSpinning) return;
+        initAudio();
+        closeModal(resultModal);
+
+        isSpinning = true;
+        spinBtn.disabled = true;
+        hubBtn.disabled = true;
+        spinBtn.textContent = 'กำลังหมุน... ✨';
+
+        const winnerIdx = pickWeightedIndex();
+
+        // สุ่มตำแหน่งตกภายในช่อง (12° ถึง 60° จากทั้งหมด 72° เพื่อไม่ให้คาบเส้น)
+        const randomOffset = 12 + Math.random() * 48;
+        const targetThetaFromTop = winnerIdx * SLICE_DEG + randomOffset;
+
+        // คำนวณมุมหมุนตามเข็มนาฬิกาเพื่อให้ targetThetaFromTop มาหยุดที่ 12 นาฬิกา (0°)
+        const desiredMod = (360 - (targetThetaFromTop % 360)) % 360;
+        const currentMod = ((currentRotation % 360) + 360) % 360;
+        const delta = (desiredMod - currentMod + 360) % 360;
+        const extraSpins = (6 + Math.floor(Math.random() * 3)) * 360; // 6–8 รอบเต็ม
+
+        currentRotation += extraSpins + delta;
+
+        // หมุนลื่นไหลด้วย CSS transition (5.4 วินาที)
+        wheelSvg.style.transition = 'transform 5.4s cubic-bezier(0.12, 0.82, 0.16, 1)';
+        wheelSvg.style.transform = `rotate(${currentRotation}deg)`;
+
+        // ตรวจจับการผ่านเส้นแบ่งช่องเพื่อเล่นเสียงติ๊กและขยับเข็มชี้
+        let lastSlice = Math.floor(((360 - getVisualRotationDeg()) % 360) / SLICE_DEG);
+        function trackTicks() {
+          if (!isSpinning) return;
+          const deg = getVisualRotationDeg();
+          const slice = Math.floor(((360 - deg) % 360) / SLICE_DEG);
+          if (slice !== lastSlice) {
+            lastSlice = slice;
+            playTick();
+            wigglePointer();
+          }
+          tickRafId = requestAnimationFrame(trackTicks);
+        }
+        tickRafId = requestAnimationFrame(trackTicks);
+
+        // จบการหมุน (รองรับทั้ง transitionend และ fallback timer)
+        let finished = false;
+        function finishSpin() {
+          if (finished) return;
+          finished = true;
+          if (tickRafId) cancelAnimationFrame(tickRafId);
+          wheelSvg.removeEventListener('transitionend', finishSpin);
+
+          isSpinning = false;
+          spinBtn.disabled = false;
+          hubBtn.disabled = false;
+          spinBtn.textContent = 'หมุนเลย! ✨';
+
+          playWinChime();
+          launchConfetti();
+          setTimeout(() => showResult(winnerIdx), 350);
+        }
+
+        wheelSvg.addEventListener('transitionend', finishSpin, { once: true });
+        setTimeout(finishSpin, 5600);
+      }
+
+      spinBtn.addEventListener('click', spinWheel);
+      hubBtn.addEventListener('click', spinWheel);
+
+      /* =======================================================
+         8. แสดงตั๋วเครื่องบินผลลัพธ์ (Boarding Pass Modal)
+      ======================================================== */
+      function openModal(el) {
+        el.classList.add('open');
+      }
+
+      function closeModal(el) {
+        el.classList.remove('open');
+      }
+
+      function showResult(index) {
+        const dest = DESTINATIONS[index];
+        ticketHeader.style.background = dest.color;
+        ticketHeaderCode.textContent = dest.code;
+        ticketRouteCode.textContent = dest.code;
+        ticketDest.textContent = `${dest.emoji} ${dest.name}`;
+        ticketDestEn.textContent = dest.en;
+        ticketPassenger.textContent = settings.passenger;
+        ticketDate.textContent = settings.date;
+        ticketMessage.textContent = settings.message;
+        openModal(resultModal);
+      }
+
+      spinAgainBtn.addEventListener('click', () => {
+        closeModal(resultModal);
+        setTimeout(spinWheel, 220);
+      });
+
+      closeResultBtn.addEventListener('click', () => closeModal(resultModal));
+      resultModal.addEventListener('click', (e) => {
+        if (e.target === resultModal) closeModal(resultModal);
+      });
+
+      /* =======================================================
+         9. พลุกระดาษพาสเทล (HTML5 Canvas Confetti)
+      ======================================================== */
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const ctx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiRafId = null;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function launchConfetti() {
+        const colors = ['#FFD6E0', '#D6EEFF', '#FFE5CC', '#E8D6FF', '#D6F5E3', '#FF9A9E', '#F67280'];
+        confettiPieces = [];
+        for (let i = 0; i < 90; i++) {
+          confettiPieces.push({
+            x: window.innerWidth / 2 + (Math.random() - 0.5) * 140,
+            y: window.innerHeight * 0.42,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -Math.random() * 12 - 5,
+            size: Math.random() * 6 + 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 12,
+            opacity: 1
+          });
+        }
+        if (confettiRafId) cancelAnimationFrame(confettiRafId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let alive = false;
+
+        for (const p of confettiPieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.32;
+          p.vx *= 0.99;
+          p.rot += p.vRot;
+          if (p.y > confettiCanvas.height * 0.72) {
+            p.opacity -= 0.025;
+          }
+
+          if (p.opacity > 0 && p.y < confettiCanvas.height + 20) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+            ctx.restore();
+          }
+        }
+
+        if (alive) {
+          confettiRafId = requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      /* =======================================================
+         10. โหมดลับ (แตะ ✈️ หรือ ♡ 3 ครั้งภายใน 2 วินาที)
+      ======================================================== */
+      let tapTimestamps = [];
+
+      function handleSecretTap() {
+        const now = Date.now();
+        tapTimestamps.push(now);
+        tapTimestamps = tapTimestamps.filter((t) => now - t <= 2000);
+        if (tapTimestamps.length >= 3) {
+          tapTimestamps = [];
+          openSecretModal();
+        }
+      }
+
+      secretPlane.addEventListener('click', handleSecretTap);
+      secretHeart.addEventListener('click', handleSecretTap);
+
+      function renderSliders() {
+        const total = draftWeights.reduce((sum, w) => sum + w, 0);
+        const isValid = total > 0;
+        weightError.classList.toggle('show', !isValid);
+        saveSecretBtn.disabled = !isValid;
+
+        sliderList.innerHTML = '';
+        DESTINATIONS.forEach((dest, idx) => {
+          const val = draftWeights[idx];
+          const pct = isValid ? ((val / total) * 100).toFixed(2) : '0.00';
+
+          const row = document.createElement('div');
+          row.className = 'slider-row';
+          row.innerHTML = `
+            <div class="slider-meta">
+              <span class="slider-name">${dest.emoji} ${dest.name}</span>
+              <span class="slider-pct ${val === 0 ? 'zero' : ''}">${pct}%</span>
+            </div>
+            <input class="slider-input" type="range" min="0" max="100" step="1" value="${val}" data-idx="${idx}" />
+          `;
+          sliderList.appendChild(row);
+        });
+
+        sliderList.querySelectorAll('.slider-input').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            const idx = parseInt(e.target.dataset.idx, 10);
+            draftWeights[idx] = parseInt(e.target.value, 10) || 0;
+            renderSliders();
+          });
+        });
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.preset;
+          if (PRESETS[key]) {
+            draftWeights = [...PRESETS[key]];
+            renderSliders();
+          }
+        });
+      });
+
+      function openSecretModal() {
+        draftWeights = [...settings.weights];
+        inputPassenger.value = settings.passenger;
+        inputDate.value = settings.date;
+        inputMessage.value = settings.message;
+        renderSliders();
+        openModal(secretModal);
+      }
+
+      saveSecretBtn.addEventListener('click', () => {
+        const total = draftWeights.reduce((sum, w) => sum + w, 0);
+        if (total <= 0) return;
+        settings.weights = [...draftWeights];
+        settings.passenger = inputPassenger.value.trim() || DEFAULT_SETTINGS.passenger;
+        settings.date = inputDate.value.trim() || DEFAULT_SETTINGS.date;
+        settings.message = inputMessage.value.trim() || DEFAULT_SETTINGS.message;
+        saveSettings();
+        closeModal(secretModal);
+      });
+
+      resetSecretBtn.addEventListener('click', () => {
+        draftWeights = [...DEFAULT_SETTINGS.weights];
+        inputPassenger.value = DEFAULT_SETTINGS.passenger;
+        inputDate.value = DEFAULT_SETTINGS.date;
+        inputMessage.value = DEFAULT_SETTINGS.message;
+        renderSliders();
+      });
+
+      cancelSecretBtn.addEventListener('click', () => closeModal(secretModal));
+      closeSecretX.addEventListener('click', () => closeModal(secretModal));
+      secretModal.addEventListener('click', (e) => {
+        if (e.target === secretModal) closeModal(secretModal);
+      });
+
+      // เริ่มต้นวาดวงล้อ
+      buildWheelSVG();
+    })();
+  </script>
+</body>
+</html>
